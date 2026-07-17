@@ -3,17 +3,16 @@ platform linux -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
 rootdir: /home/runner/work/Assessment-Backend-Week-2/Assessment-Backend-Week-2/marine_experiments
 collected 73 items
 
-test_queries.py FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                         [ 43%]
-test_routes.py FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                 [100%]
+test_queries.py ...................F.........F..                         [ 43%]
+test_routes.py F.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                 [100%]
 
-============================= 73 failed in 10.52s ==============================
+======================== 42 failed, 31 passed in 10.13s ========================
 ************* Module api
+marine_experiments/api.py:47:4: W0621: Redefining name 'conn' from outer scope (line 21) (redefined-outer-name)
+marine_experiments/api.py:51:4: R1705: Unnecessary "else" after "return", remove the "else" and de-indent the code inside it (no-else-return)
 marine_experiments/api.py:3:0: W0611: Unused datetime imported from datetime (unused-import)
-marine_experiments/api.py:5:0: W0611: Unused request imported from flask (unused-import)
 marine_experiments/api.py:6:0: W0611: Unused sql imported from psycopg2 (unused-import)
-************* Module database_functions
-marine_experiments/database_functions.py:16:0: C0304: Final newline missing (missing-final-newline)
 
 ------------------------------------------------------------------
-Your code has been rated at 7.89/10 (previous run: 7.89/10, +0.00)
+Your code has been rated at 9.13/10 (previous run: 9.13/10, +0.00)
 
