@@ -6,7 +6,7 @@ collected 73 items
 test_queries.py ...................F.........F..                         [ 43%]
 test_routes.py F.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                 [100%]
 
-======================== 42 failed, 31 passed in 10.13s ========================
+======================== 42 failed, 31 passed in 9.90s =========================
 ************* Module api
 marine_experiments/api.py:47:4: W0621: Redefining name 'conn' from outer scope (line 21) (redefined-outer-name)
 marine_experiments/api.py:51:4: R1705: Unnecessary "else" after "return", remove the "else" and de-indent the code inside it (no-else-return)
