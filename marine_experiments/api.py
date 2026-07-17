@@ -5,7 +5,7 @@ from datetime import datetime
 from flask import Flask, jsonify, request
 from psycopg2 import sql
 
-from database_functions import get_db_connection
+from database_functions import get_db_connection, get_experiments
 
 
 app = Flask(__name__)
@@ -30,6 +30,22 @@ def home():
         "status": "Classified"
     })
 
+
+@app.get("/experiment")
+def experiment():
+    """It gives their employees easy access to the experiments."""
+    experiment_type = request.args.get("experiment_type")
+    score = request.args.get("score")
+
+    if experiment_type:
+        if experiment_type not in ['intelligence', 'obedience', 'aggression']:
+            return {"error": "Invalid value for experiment type parameter"}, 400
+    if score:
+        if not score.isnumeric():
+            return {"error": "Invalid value for score parameter"}, 400
+
+    conn = get_db_connection("marine_experiments")
+    return get_experiments(conn, experiment_type=experiment_type, score=score), 200
 
 
 if __name__ == "__main__":
