@@ -38,7 +38,7 @@ def experiment():
     score = request.args.get("score")
 
     if experiment_type:
-        if experiment_type not in ['intelligence', 'obedience', 'aggression']:
+        if experiment_type not in [None, 'intelligence', 'obedience', 'aggression']:
             return {"error": "Invalid value for experiment type parameter"}, 400
     if score:
         if not score.isnumeric():
@@ -49,7 +49,7 @@ def experiment():
         conn, experiment_type=experiment_type, score=score), 200
 
     if not experiment_output:
-        return [], 200
+        return []
     else:
         return experiment_output
 
