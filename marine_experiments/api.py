@@ -45,7 +45,13 @@ def experiment():
             return {"error": "Invalid value for score parameter"}, 400
 
     conn = get_db_connection("marine_experiments")
-    return get_experiments(conn, experiment_type=experiment_type, score=score), 200
+    experiment_output = get_experiments(
+        conn, experiment_type=experiment_type, score=score), 200
+
+    if not experiment_output:
+        return [], 200
+    else:
+        return experiment_output
 
 
 if __name__ == "__main__":

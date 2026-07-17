@@ -22,7 +22,8 @@ def get_experiments(conn: connection, experiment_type: str = None, score: int = 
         query = """
         SELECT TO_CHAR(experiment_date, 'YYYY-mm-dd') as experiment_date,
         experiment_id,
-        et.type_name as experiment_type, score,
+        et.type_name as experiment_type, 
+        ROUND(((score * 100) /et.max_score), 2) AS score,
         sp.species_name as species, 
         e.subject_id FROM experiment AS e
         JOIN experiment_type AS et
@@ -49,8 +50,9 @@ def get_experiments(conn: connection, experiment_type: str = None, score: int = 
             WHERE score > %(score)s
             ;
             """
-
+        query += " ORDER BY experiment_date DESC"
         cursor.execute(
             query, {'score': score, 'experiment_type': experiment_type})
         rows = cursor.fetchall()
+
     return rows
