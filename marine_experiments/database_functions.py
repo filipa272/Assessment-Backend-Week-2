@@ -20,7 +20,8 @@ def get_experiments(conn: connection, experiment_type: str = None, score: int = 
     """It returns an experiment."""
     with conn.cursor() as cursor:
         query = """
-        SELECT experiment_date, experiment_id,
+        SELECT TO_CHAR(experiment_date, 'YYYY-mm-dd') as experiment_date,
+        experiment_id,
         et.type_name as experiment_type, score,
         sp.species_name as species, 
         e.subject_id FROM experiment AS e
